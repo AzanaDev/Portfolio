@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio QSE — Hugo BRUNEVAL</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+/* ══════════════════════════════════════════
+   Portfolio QSE — Hugo BRUNEVAL
+   style.css
+   ══════════════════════════════════════════ */
+
+/* ── VARIABLES ── */
+:root {
+  --bg: #f4f4f2;
+  --bg-card: #ffffff;
+  --bg-nav: rgba(244,244,242,0.88);
+  --surface: #ebebea;
+  --border: #e0e0de;
+  --border-accent: rgba(37,99,235,0.25);
+  --accent: #2563eb;
+  --accent-light: #3b82f6;
+  --accent-pale: rgba(37,99,235,0.07);
+  --text: #111110;
+  --text-mid: #444442;
+  --text-dim: #888884;
+  --white: #ffffff;
+  --card-bg: #ffffff;
+  --tag-bg: #ebebea;
+}
+
+/* ── RESET ── */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ══════════════════════════════════════════
+   NAVIGATION
+   ══════════════════════════════════════════ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: var(--bg-nav);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+}
+
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+.nav-logo span {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.nav-tabs {
+  display: flex;
+  gap: 0.2rem;
+  list-style: none;
+}
+
+.nav-tabs li button {
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 0.5rem 0.9rem;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: color 0.2s, background 0.2s;
+  position: relative;
+}
+.nav-tabs li button:hover {
+  color: var(--text);
+  background: var(--surface);
+}
+.nav-tabs li button.active {
+  color: var(--accent);
+  background: var(--accent-pale);
+}
+.nav-tabs li button.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px; left: 50%; transform: translateX(-50%);
+  width: 20px; height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+/* ══════════════════════════════════════════
+   PAGES — TRANSITIONS
+   ══════════════════════════════════════════ */
+.page {
+  display: none;
+  min-height: 100vh;
+  padding-top: 64px;
+}
+.page.active {
+  display: block;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ══════════════════════════════════════════
+   HERO — PAGE ACCUEIL
+   ══════════════════════════════════════════ */
+.hero {
+  min-height: calc(100vh - 64px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+  gap: 4rem;
+}
+
+.hero-text { position: relative; }
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--accent-pale);
+  border: 1px solid var(--border-accent);
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.9rem;
+  border-radius: 20px;
+  margin-bottom: 1.5rem;
+}
+.hero-badge::before {
+  content: '◈';
+  font-size: 0.65rem;
+}
+
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 800;
+  line-height: 1.05;
+  margin-bottom: 0.5rem;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--accent);
+  display: block;
+}
+
+.hero-subtitle {
+  font-size: 0.97rem;
+  color: var(--text-mid);
+  line-height: 1.75;
+  margin: 1.5rem 0 2.5rem;
+  max-width: 480px;
+}
+
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.tag {
+  background: var(--tag-bg);
+  border: 1px solid var(--border);
+  color: var(--text-mid);
+  font-size: 0.78rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 4px;
+  letter-spacing: 0.01em;
+}
+.tag.highlight {
+  border-color: var(--border-accent);
+  color: var(--accent);
+  background: var(--accent-pale);
+}
+
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  padding: 0.75rem 1.6rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: background 0.2s, transform 0.15s;
+}
+.cta-btn:hover {
+  background: var(--accent-light);
+  transform: translateY(-2px);
+}
+
+/* ── Hero visuel (photo profil + stats) ── */
+.hero-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.photo-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.photo-circle {
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--border);
+  box-shadow: 0 4px 24px rgba(37,99,235,0.1), 0 1px 4px rgba(0,0,0,0.08);
+  background: var(--surface);
+  position: relative;
+  transition: box-shadow 0.3s;
+}
+.photo-circle:hover {
+  box-shadow: 0 8px 32px rgba(37,99,235,0.18), 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.photo-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+/* Placeholder si image absente */
+.photo-circle.photo-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--border);
+  background: var(--surface);
+}
+.photo-circle.photo-placeholder::after {
+  content: 'HB';
+  font-family: 'Syne', sans-serif;
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--accent);
+  opacity: 0.4;
+}
+
+.photo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 0.4rem 1rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-mid);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+.photo-badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.8); }
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+
+.stat-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.2rem;
+  text-align: center;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+
+.stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: 0.3rem;
+  letter-spacing: -0.02em;
+}
+
+.stat-label {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ══════════════════════════════════════════
+   EN-TÊTE DES PAGES INTÉRIEURES
+   ══════════════════════════════════════════ */
+.page-hero {
+  padding: 5rem 2rem 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 3rem;
+  align-items: start;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 3rem;
+}
+
+.page-icon-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.page-icon {
+  width: 96px; height: 96px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  border: 1px solid var(--border);
+  background: var(--white);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+}
+.icon-fire   { background: #fff5f0; border-color: #ffd0b8; }
+.icon-study  { background: #f0fdf4; border-color: #bbf7d0; }
+.icon-pro    { background: var(--accent-pale); border-color: var(--border-accent); }
+.icon-locked { background: var(--surface); border-color: var(--border); filter: grayscale(1) opacity(0.5); }
+
+.page-chapter {
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+}
+
+.page-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.1;
+  margin: 0.5rem 0 1rem;
+  letter-spacing: -0.02em;
+}
+.page-title span { color: var(--accent); }
+
+.page-desc {
+  font-size: 0.95rem;
+  color: var(--text-mid);
+  line-height: 1.75;
+  max-width: 640px;
+}
+
+/* ══════════════════════════════════════════
+   ZONE DE CONTENU
+   ══════════════════════════════════════════ */
+.content-area {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem 5rem;
+}
+
+.section-title {
+  font-size: 0.68rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+  max-width: 200px;
+}
+
+/* ── Grille de cartes ── */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.6rem;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+.card:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(37,99,235,0.08);
+}
+
+.card-icon {
+  font-size: 1.5rem;
+  margin-bottom: 0.8rem;
+}
+
+.card-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.01em;
+}
+
+.card-text {
+  font-size: 0.84rem;
+  color: var(--text-mid);
+  line-height: 1.65;
+}
+
+.card-text-pdf {
+  margin-top: 0.6rem;
+  font-size: 0.92rem;
+  color: var(--accent);
+  line-height: 1.65;
+  text-decoration: underline;
+}
+
+.card-accent-line {
+  position: absolute;
+  bottom: 0; left: 0;
+  height: 2px; width: 32px;
+  background: var(--accent);
+  border-radius: 0 2px 0 0;
+  transition: width 0.3s;
+}
+.card:hover .card-accent-line { width: 70px; }
+
+/* ── Carte entreprise alternance ── */
+.company-card {
+  margin-bottom: 2rem;
+  max-width: 700px;
+}
+.company-card-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.company-icon {
+  width: 95px; height: 68px;
+  border-radius: 10px;
+  background: var(--accent-pale);
+  border: 1px solid var(--border-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+}
+.company-icon.empty {
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  opacity: 0.4;
+}
+.company-subtitle {
+  font-size: 0.78rem;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.company-subtitle.empty {
+  color: var(--text-dim);
+  opacity: 0.5;
+}
+
+/* ── Timeline ── */
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+  margin-bottom: 2.5rem;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 8px; bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--accent), transparent);
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 2rem;
+}
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -2.35rem; top: 6px;
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+}
+
+.timeline-date {
+  font-size: 0.7rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.timeline-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.4rem;
+  letter-spacing: -0.01em;
+}
+
+.timeline-text {
+  font-size: 0.84rem;
+  color: var(--text-mid);
+  line-height: 1.65;
+}
+
+/* ── Pills de compétences ── */
+.skills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.skill-pill {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-mid);
+  font-size: 0.78rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 20px;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.skill-pill:hover {
+  border-color: var(--border-accent);
+  color: var(--accent);
+  background: var(--accent-pale);
+}
+.skill-pill.core {
+  border-color: var(--border-accent);
+  color: var(--accent);
+  background: var(--accent-pale);
+}
+
+/* ── Coming soon ── */
+.coming-soon {
+  text-align: center;
+  padding: 5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+}
+.coming-soon-icon {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  opacity: 0.5;
+}
+.coming-soon h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.4rem;
+  color: var(--text-mid);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.coming-soon p {
+  font-size: 0.88rem;
+  color: var(--text-dim);
+  max-width: 360px;
+  line-height: 1.6;
+}
+
+/* ── Tableau expériences ── */
+.exp-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-bottom: 2rem;
+}
+.exp-table th {
+  text-align: left;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  font-weight: 700;
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.exp-table th:first-child { border-radius: 8px 0 0 0; }
+.exp-table th:last-child  { border-radius: 0 8px 0 0; }
+.exp-table td {
+  padding: 1rem;
+  font-size: 0.84rem;
+  color: var(--text-mid);
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  background: var(--white);
+}
+.exp-table tr:hover td { background: var(--accent-pale); }
+.exp-table td:first-child  { color: var(--accent); font-weight: 600; white-space: nowrap; }
+.exp-table td:nth-child(2) { color: var(--text); font-weight: 500; }
+
+/* ══════════════════════════════════════════
+   SAÉ — CARTES DE COMPÉTENCES BUT HSE
+   ══════════════════════════════════════════ */
+.sae-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.sae-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.5rem;
+  display: flex;
+  gap: 1.1rem;
+  align-items: flex-start;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  position: relative;
+  overflow: hidden;
+}
+.sae-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 100%;
+  background: var(--accent);
+  border-radius: 14px 0 0 14px;
+}
+.sae-card:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(37,99,235,0.08);
+}
+
+.sae-card--empty {
+  opacity: 0.45;
+  border-style: dashed;
+}
+.sae-card--empty::before {
+  background: var(--border);
+}
+.sae-card--empty:hover {
+  transform: none;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  border-color: var(--border);
+}
+
+.sae-badge {
+  flex-shrink: 0;
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.02em;
+  box-shadow: 0 2px 8px rgba(37,99,235,0.25);
+}
+.sae-badge--empty {
+  background: var(--surface);
+  color: var(--text-dim);
+  box-shadow: none;
+}
+
+.sae-content { flex: 1; min-width: 0; }
+
+.sae-competency {
+  font-size: 0.68rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+.sae-card--empty .sae-competency {
+  color: var(--text-dim);
+}
+
+.sae-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.45rem;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.sae-text {
+  font-size: 0.82rem;
+  color: var(--text-mid);
+  line-height: 1.65;
+}
+
+/* ══════════════════════════════════════════
+   PAGE CONTACT
+   ══════════════════════════════════════════ */
+.contact-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 560px;
+  margin-bottom: 2.5rem;
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.6rem 2rem;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  position: relative;
+  overflow: hidden;
+}
+.contact-card:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px rgba(37,99,235,0.10);
+}
+.contact-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  height: 3px; width: 0;
+  background: var(--accent);
+  transition: width 0.35s ease;
+}
+.contact-card:hover::after { width: 100%; }
+
+.contact-card--linkedin .contact-card-icon {
+  flex-shrink: 0;
+  width: 60px; height: 60px;
+  background: #0a66c2;
+  color: #fff;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(10,102,194,0.25);
+}
+
+.contact-card-content { flex: 1; }
+
+.contact-card-platform {
+  font-size: 0.68rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+.contact-card-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.01em;
+  margin-bottom: 0.25rem;
+}
+
+.contact-card-desc {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  line-height: 1.5;
+  margin-bottom: 0.7rem;
+}
+
+.contact-card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+.contact-card-cta span {
+  transition: transform 0.2s;
+  display: inline-block;
+}
+.contact-card:hover .contact-card-cta span { transform: translateX(4px); }
+
+/* ══════════════════════════════════════════
+   DÉCORATION DE FOND
+   ══════════════════════════════════════════ */
+.bg-glow {
+  position: fixed;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(100px);
+  z-index: 0;
+}
+.glow-1 { width: 600px; height: 600px; background: rgba(37,99,235,0.04); top: -150px; right: -150px; }
+.glow-2 { width: 400px; height: 400px; background: rgba(37,99,235,0.03); bottom: 10%; left: -100px; }
+
+main { position: relative; z-index: 1; }
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+   ══════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .hero             { grid-template-columns: 1fr; gap: 2rem; }
+  .hero-visual      { display: none; }
+  .page-hero        { grid-template-columns: 1fr; }
+  .nav-tabs li button { font-size: 0.68rem; padding: 0.4rem 0.5rem; }
+  .nav-logo         { font-size: 0.95rem; }
+}
+
+  </style>
+</head>
+<body>
+
+<div class="bg-glow glow-1"></div>
+<div class="bg-glow glow-2"></div>
+
+<!-- ══════════════════════════════════════════
+     NAVIGATION
+     ══════════════════════════════════════════ -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">My <span>Portfolio</span></div>
+    <ul class="nav-tabs">
+      <li><button class="active" onclick="showPage('accueil', this)">Accueil</button></li>
+      <li><button onclick="showPage('pompier', this)">Pompier</button></li>
+      <li><button onclick="showPage('but1', this)">BUT 1</button></li>
+      <li><button onclick="showPage('but2', this)">BUT 2</button></li>
+      <li><button onclick="showPage('but3', this)">BUT 3</button></li>
+      <li><button onclick="showPage('experiences', this)">Expériences</button></li>
+      <li><button onclick="showPage('contact', this)">Me contacter</button></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ══════════════════════════════════════════
+       PAGE 1 — ACCUEIL
+       ══════════════════════════════════════════ -->
+  <section id="accueil" class="page active">
+    <div class="hero">
+
+      <div class="hero-text">
+        <div class="hero-badge">Mon Portfolio Professionnel · HSE</div>
+        <h1>Hugo<em>BRUNEVAL</em></h1>
+        <p class="hero-subtitle">
+          Étudiant en BUT Hygiène, Sécurité, Environnement en alternance — passionné par la prévention des risques,
+          la démarche qualité et la protection de l'environnement. Sapeur-pompier volontaire, je conjugue
+          engagement terrain et rigueur académique au service de la sécurité.
+        </p>
+        <div class="hero-tags">
+          <span class="tag highlight">Alternance BUT HSE</span>
+          <span class="tag highlight">Sapeur-pompier volontaire</span>
+          <span class="tag">Prévention des risques</span>
+          <span class="tag">Gestion environnementale</span>
+          <span class="tag">Audit / Conformité</span>
+        </div>
+        <button class="cta-btn" onclick="showPage('experiences', document.querySelectorAll('.nav-tabs button')[5])">
+          Voir mes expériences →
+        </button>
+      </div>
+
+      <div class="hero-visual">
+        <div class="photo-block">
+          <div class="photo-circle">
+            <img src="img/photo.jpg" alt="Photo de profil Hugo BRUNEVAL" onerror="this.style.display='none'; this.parentElement.classList.add('photo-placeholder')">
+          </div>
+          <div class="photo-badge">
+            <span class="photo-badge-dot"></span>
+            Alternant BUT HSE · Sapeur Pompier Volontaire
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-num">3</div>
+            <div class="stat-label">Années de BUT</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">2</div>
+            <div class="stat-label">Ans d'alternance</div>
+          </div>
+	  <div class="stat-card">
+            <div class="stat-num">BUT</div>
+            <div class="stat-label">Formation initiale</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">HSE</div>
+            <div class="stat-label">Formation</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       PAGE 2 — SAPEUR-POMPIER VOLONTAIRE
+       ══════════════════════════════════════════ -->
+  <section id="pompier" class="page">
+
+    <div class="page-hero">
+      <!--<div class="page-icon-block">
+        <div class="page-icon icon-fire">🔥</div>
+        <span class="page-chapter">Engagement citoyen</span>
+      </div> -->
+      <div class="photo-block">
+        <div class="photo-circle">
+          <img src="img/photopompier2.jpg" alt="Photo Pompier Hugo BRUNEVAL" onerror="this.style.display='none'; this.parentElement.classList.add('photo-placeholder')">
+        </div>
+        <div class="photo-badge">
+          <span class="photo-badge-dot"></span>
+          Braderie de Lille - Septembre 2026
+        </div>
+        </div>
+      <div>
+        <div class="page-chapter">Engagement citoyen</div>
+        <h2 class="page-title">Sapeur-Pompier<span> Volontaire</span></h2>
+        <p class="page-desc">
+          En parallèle de mes études, je suis engagé comme sapeur-pompier volontaire au sein du centre
+          de secours dans le département du Nord. Cette expérience forge des compétences directement transposables au domaine de la sécurité :
+          gestion des risques en temps réel, travail en équipe sous pression, et culture de la sécurité
+          au quotidien.
+        </p>
+      </div>
+    </div>
+
+    <div class="content-area">
+
+      <div class="section-title">Formations &amp; Habilitations</div>
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-icon">🚑</div>
+          <div class="card-title">Premiers Secours</div>
+          <div class="card-text">Diplôme de Secours d'Urgence Aux Personnes — Équipier secouriste, secours et prise en charge de personnes</div>
+          <div class="card-accent-line"></div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🧯</div>
+          <div class="card-title">Lutte contre l'incendie</div>
+          <div class="card-text">Formation au sauvetage des personnes, aux risques ATEX, à la reconnaissance, à l'attaque et à l'extinction des incendies</div>
+          <div class="card-accent-line"></div>
+        </div>
+        <div class="card">
+          <div class="card-icon">⚠️</div>
+          <div class="card-title">Risques Spécifiques</div>
+          <div class="card-text">Foramtion aux risques NRBCE, accidents routiers, plans ORSEC, accidents industriels et chimiques.</div>
+          <div class="card-accent-line"></div>
+        </div>
+      </div>
+
+      <div class="section-title">Missions &amp; Interventions</div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">Secours à personne</div>
+          <div class="timeline-title">Assistance et premiers soins</div>
+          <div class="timeline-text">Interventions auprès de victimes d'accidents, malaises et situations d'urgence médicale. Gestion du stress et communication avec les équipes médicales.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">Lutte incendie</div>
+          <div class="timeline-title">Feux de structures &amp; espaces naturels</div>
+          <div class="timeline-text">Participation à des interventions sur feux d'habitations et de végétation. Application des procédures de sécurité et des plans d'attaque.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">Opérations diverses</div>
+          <div class="timeline-title">Accidents de la route &amp; risques divers</div>
+          <div class="timeline-text">Désincarcération, sécurisation de zones dangereuses, épuisements/inondations, mise en sécurité de personnes et de biens.</div>
+        </div>
+      </div>
+
+      <div class="section-title">Compétences transférables QSE</div>
+      <div class="skills-row">
+        <span class="skill-pill core">Analyse de risques terrains</span>
+        <span class="skill-pill core">Réaction sous pression</span>
+        <span class="skill-pill core">Travail en équipe pluridisciplinaire</span>
+        <span class="skill-pill">Communication d'urgence</span>
+        <span class="skill-pill">Application stricte des procédures</span>
+        <span class="skill-pill">Culture sécurité intégrée</span>
+        <span class="skill-pill">Secourisme avancé</span>
+        <span class="skill-pill">Gestion de crise</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       PAGE 3 — BUT HSE 1re ANNÉE
+       ══════════════════════════════════════════ -->
+  <section id="but1" class="page">
+
+    <div class="page-hero">
+      <div class="page-icon-block">
+        <div class="page-icon icon-study">📗</div>
+        <span class="page-chapter">2024 — 2025</span>
+      </div>
+      <div>
+        <div class="page-chapter">Formation académique</div>
+        <h2 class="page-title">Première année<span> de BUT HSE</span></h2>
+        <p class="page-desc">
+          Première immersion dans le domaine de l'Hygiène, Sécurité et Environnement. Cette année
+          fondatrice m'a permis d'acquérir les bases théoriques et pratiques de la prévention des
+          risques professionnels, de la réglementation HSE et des démarches qualité.
+        </p>
+      </div>
+    </div>
+
+    <div class="content-area">
+
+      <div class="section-title">Unités d'enseignement principales</div>
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-icon">⚖️</div>
+          <div class="card-title">Droit &amp; Réglementation</div>
+          <div class="card-text">Code du travail, responsabilité civile et pénale de l'employeur, acteurs de la prévention (CPAM, CARSAT, DREAL, Inspection du travail).</div>
+          <div class="card-accent-line"></div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔬</div>
+          <div class="card-title">Sciences appliquées</div>
+          <div class="card-text">Chimie des risques, physique des ambiances (bruit, thermique, éclairage), toxicologie industrielle et valeurs limites d'exposition.</div>
+          <div class="card-accent-line"></div>
+        </div>
+        <div class="card">
+          <div class="card-icon">📊</div>
+          <div class="card-title">Analyse des risques</div>
+          <div class="card-text">Méthodes d'identification et d'évaluation : Document Unique, AMDEC, arbre des causes. Introduction à l'évaluation des risques professionnels.</div>
+          <div class="card-accent-line"></div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🌿</div>
+          <div class="card-title">Environnement</div>
+          <div class="card-text">Bases du droit environnemental, gestion des déchets, ICPE, impacts industriels sur les milieux naturels.</div>
+          <div class="card-accent-line"></div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🤝</div>
+          <div class="card-title">Communication professionnelle</div>
+          <div class="card-text">Rédaction de rapports, conduite de réunions, supports de formation à la sécurité, techniques d'animation.</div>
+          <div class="card-accent-line"></div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🏭</div>
+          <div class="card-title">Stage en entreprise</div>
+          <div class="card-text">Immersion terrain de [durée] semaines au sein d'une structure industrielle/tertiaire. Réalisation d'un rapport de stage portant sur [thématique].</div>
+          <div class="card-accent-line"></div>
+        </div>
+      </div>
+
+      <div class="section-title">Compétences développées</div>
+      <div class="skills-row">
+        <span class="skill-pill core">Document Unique d'Évaluation des Risques</span>
+        <span class="skill-pill core">Réglementation du travail</span>
+        <span class="skill-pill">Arbre des causes</span>
+        <span class="skill-pill">AMDEC</span>
+        <span class="skill-pill">Gestion des déchets</span>
+        <span class="skill-pill">Toxicologie de base</span>
+        <span class="skill-pill">Rédaction de procédures</span>
+        <span class="skill-pill">Sensibilisation sécurité</span>
+      </div>
+
+      <div class="section-title">Compétences BUT HSE — Situations d'Apprentissage &amp; d'Évaluation (SAÉ)</div>
+      <div class="sae-grid">
+
+        <div class="sae-card">
+          <div class="sae-badge">C1</div>
+          <div class="sae-content">
+            <div class="sae-competency">Analyser les risques</div>
+            <div class="sae-title">Étude métrologique d'une station d'épuration</div>
+            <div class="sae-text">Analyse des rejets d'une station d'épuration et étude de leur impact sur l'environnement après rejet dans le milieu naturel. Réalisation de mesures, interprétation des résultats et évaluation de la conformité réglementaire.</div>
+	    <br>
+	    <a href="https://sites.google.com/view/portfoliohugobrunevalsae201" target="_blank" rel="noopener" noreferrer" class="card-text-pdf">Réalisation du projet</a>
+          </div>
+        </div>
+
+        <div class="sae-card">
+          <div class="sae-badge">C2</div>
+          <div class="sae-content">
+            <div class="sae-competency">Maîtriser les risques</div>
+            <div class="sae-title">Travail en hauteur sur échafaudage</div>
+            <div class="sae-text">Identification et maîtrise des risques liés à une situation de travail en hauteur sur échafaudage : vérification des équipements, procédures de montage/démontage, EPI adaptés et rédaction des consignes de sécurité.</div>
+          </div>
+        </div>
+
+        <div class="sae-card">
+          <div class="sae-badge">C3</div>
+          <div class="sae-content">
+            <div class="sae-competency">Répondre aux situations d'urgence et de crise</div>
+            <div class="sae-title">Accident en cuisine — feu d'huile</div>
+            <div class="sae-text">Gestion d'un accident simulé en environnement de restauration : chute d'un briquet dans une marmite d'huile bouillante provoquant un départ de feu. Mise en œuvre des procédures d'urgence, évacuation et premiers secours.</div>
+          </div>
+        </div>
+
+        <div class="sae-card">
+          <div class="sae-badge">C4</div>
+          <div class="sae-content">
+            <div class="sae-competency">Animer la démarche QHSSE</div>
+            <div class="sae-title">Stand de sensibilisation — Montée des eaux</div>
+            <div class="sae-text">Animation d'un stand pédagogique sur la montée des eaux en Bretagne et en France. Sensibilisation du public aux risques environnementaux, aux enjeux climatiques et aux mesures de prévention dans une démarche QHSSE.</div>
+	    <br>
+	    <a href="https://sites.google.com/view/portfoliohugobrunevalsae104" target="_blank" rel="noopener" noreferrer" class="card-text-pdf">Réalisation du projet</a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       PAGE 4 — BUT HSE 2e ANNÉE (ALTERNANCE)
+       ══════════════════════════════════════════ -->
+  <section id="but2" class="page">
+
+    <div class="page-hero">
+      <div class="page-icon-block">
+        <div class="page-icon icon-study">📘</div>
+        <span class="page-chapter">2025 — 2026</span>
+      </div>
+      <div>
+        <div class="page-chapter">Formation en alternance</div>
+        <h2 class="page-title">Deuxième année<span> BUT HSE — Alternance</span></h2>
+        <p class="page-desc">
+          Deuxième année réalisée en alternance, combinant approfondissement académique QSE et
+          immersion professionnelle en entreprise. Ce rythme école/entreprise m'a permis d'appliquer
+          directement les connaissances acquises et de développer une vraie posture de technicien HSE.
+        </p>
+      </div>
+    </div>
+
+    <div class="content-area">
+
+      <div class="section-title">SNCF Voyageurs</div>
+      <div class="card company-card">
+        <div class="company-card-header">
+          <img src="img/sncf.png" class="company-icon">
+          <div>
+            <div class="card-title" style="margin:0 0 0.2rem;">SNCF Voyageurs</div>
+            <div class="company-subtitle">Technicentre de maintenance TER HDF Lille</div>
+          </div>
+        </div>
+        <div class="card-text">Décrivez ici vos principales missions en alternance : [ex. participation aux audits internes, mise à jour du DUER, animation des quarts d'heure sécurité, suivi des non-conformités, contribution au système de management QSE…]</div>
+	<br>
+	<a href="documents/rapport-premiere-annee.pdf" target="_blank" rel="noopener" noreferrer" class="card-text-pdf">Rapport d'alternance</a>
+        <div class="card-accent-line"></div>
+      </div>
+
+      <div class="section-title">Enseignements académiques</div>
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-icon">🏆</div>
+          <div class="card-title">Systèmes de management</div>
+          <div class="card-text">ISO 9001, ISO 14001, ISO 45001 — principes, exigences et mise en œuvre des systèmes de management intégrés QSE.</div>
+          <div class="card-accent-line"></div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔍</div>
+          <div class="card-title">Audit &amp; Inspection</div>
+          <div class="card-text">Techniques d'audit interne, check-lists d'inspection, non-conformités, actions correctives et préventives (CAPA).</div>
+          <div class="card-accent-line"></div>
+        </div>
+        <div class="card">
+          <div class="card-icon">📋</div>
+          <div class="card-title">Plans de prévention</div>
+          <div class="card-text">Rédaction de plans de prévention, permis de travaux dangereux, protocoles de chargement/déchargement, coordination SPS.</div>
+          <div class="card-accent-line"></div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🌍</div>
+          <div class="card-title">Management environnemental</div>
+          <div class="card-text">Analyse environnementale, aspects/impacts, réduction de l'empreinte carbone, bilan GES, veille réglementaire.</div>
+          <div class="card-accent-line"></div>
+        </div>
+        <div class="card">
+          <div class="card-icon">📈</div>
+          <div class="card-title">Indicateurs &amp; Tableaux de bord</div>
+          <div class="card-text">Construction d'indicateurs HSE (TF, TG, taux de conformité), suivi et pilotage des actions correctives.</div>
+          <div class="card-accent-line"></div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎓</div>
+          <div class="card-title">Projet tuteuré</div>
+          <div class="card-text">Conduite d'un projet HSE en partenariat avec l'entreprise d'alternance : [décrire le projet tuteuré de 2e année].</div>
+          <div class="card-accent-line"></div>
+        </div>
+      </div>
+
+      <div class="section-title">Compétences développées</div>
+      <div class="skills-row">
+        <span class="skill-pill core">ISO 9001 / 14001 / 45001</span>
+        <span class="skill-pill core">Audit interne</span>
+        <span class="skill-pill core">Plan de prévention</span>
+        <span class="skill-pill core">Posture terrain en entreprise</span>
+        <span class="skill-pill">Bilan GES</span>
+        <span class="skill-pill">Indicateurs HSE</span>
+        <span class="skill-pill">CAPA</span>
+        <span class="skill-pill">Gestion de projet</span>
+        <span class="skill-pill">Veille réglementaire</span>
+        <span class="skill-pill">Animation SST</span>
+      </div>
+
+      <div class="section-title">Compétences BUT HSE — Situations d'Apprentissage &amp; d'Évaluation (SAÉ)</div>
+      <div class="sae-grid">
+
+        <div class="sae-card">
+          <div class="sae-badge">C1</div>
+          <div class="sae-content">
+            <div class="sae-competency">Analyser les risques</div>
+            <div class="sae-title">Conception d'un Document Unique</div>
+            <div class="sae-text">Conception et rédaction d'un Document Unique d'Évaluation des Risques Professionnels (DUER) pour une petite structure. Identification des dangers, cotation des risques et proposition de mesures de prévention hiérarchisées.</div>
+          </div>
+        </div>
+
+        <div class="sae-card">
+          <div class="sae-badge">C2</div>
+          <div class="sae-content">
+            <div class="sae-competency">Maîtriser les risques</div>
+            <div class="sae-title">Plan de gestion des déchets</div>
+            <div class="sae-text">Élaboration d'un plan de gestion des déchets : identification des flux et des typologies, tri à la source, filières d'élimination conformes, conformité réglementaire et mise en place d'indicateurs de suivi environnemental.</div>
+          </div>
+        </div>
+
+        <div class="sae-card">
+          <div class="sae-badge">C3</div>
+          <div class="sae-content">
+            <div class="sae-competency">Conseiller un organisateur d'événement</div>
+            <div class="sae-title">Événement Gratiferia</div>
+            <div class="sae-text">Conseil en matière de sécurité du public et d'impact environnemental pour l'organisation de l'événement Gratiferia. Analyse des risques liés au rassemblement, élaboration d'un plan de sécurité et recommandations environnementales.</div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       PAGE 5 — BUT HSE 3e ANNÉE (ALTERNANCE — VIDE)
+       ══════════════════════════════════════════ -->
+  <section id="but3" class="page">
+
+    <div class="page-hero">
+      <div class="page-icon-block">
+        <div class="page-icon icon-study" style="opacity:0.5; filter:grayscale(0.4);">📙</div>
+        <span class="page-chapter">2026 — 2027</span>
+      </div>
+      <div>
+        <div class="page-chapter">Formation en alternance</div>
+        <h2 class="page-title">Troisième année<span> BUT HSE — Alternance</span></h2>
+        <p class="page-desc">
+          Dernière année de BUT HSE réalisée en alternance. Cette page sera complétée
+          progressivement avec les missions en entreprise, les projets académiques et
+          les compétences développées au cours de cette année de finalisation.
+        </p>
+      </div>
+    </div>
+
+    <div class="content-area">
+
+      <div class="section-title">Entreprise d'alternance</div>
+      <div class="card company-card" style="border-style:dashed; border-color:var(--border);">
+        <div class="company-card-header">
+          <div class="company-icon empty">🏢</div>
+          <div>
+            <div class="card-title" style="margin:0 0 0.2rem; color:var(--text-dim);">À compléter</div>
+            </div>
+        </div>
+        <div class="card-text" style="opacity:0.5;">Les informations sur l'entreprise d'alternance et les missions seront ajoutées ici.</div>
+      </div>
+
+      <div class="coming-soon">
+        <div class="coming-soon-icon">🚧</div>
+        <h3>Contenu en cours de construction</h3>
+        <p>Cette section sera enrichie au fil de la 3e année : missions terrain, projets de fin d'études, compétences acquises et réalisations notables.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       PAGE 6 — EXPÉRIENCES PROFESSIONNELLES
+       ══════════════════════════════════════════ -->
+  <section id="experiences" class="page">
+
+    <div class="page-hero">
+      <div class="page-icon-block">
+        <div class="page-icon icon-pro">💼</div>
+        <span class="page-chapter">Parcours terrain</span>
+      </div>
+      <div>
+        <div class="page-chapter">Expériences professionnelles</div>
+        <h2 class="page-title">Mes expériences<span> &amp; stages</span></h2>
+        <p class="page-desc">
+          Mes expériences professionnelles, stages et missions en lien avec le domaine QSE.
+          Chaque expérience a contribué à forger ma vision de la sécurité au travail et
+          à développer des compétences concrètes et immédiatement opérationnelles.
+        </p>
+      </div>
+    </div>
+
+    <div class="content-area">
+
+      <div class="section-title">Alternances &amp; Stages</div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">Sept. 2025 — Août 2027</div>
+          <div class="timeline-title">Alternant CORSEC — SNCF Voyageurs (BUT 2 & 3)</div>
+          <div class="timeline-text">Description de vos missions : [Ex. Mise à jour du Document Unique, réalisation d'audits terrains, animation de causeries sécurité, suivi des non-conformités...]. Secteur : [Industrie / BTP / Tertiaire / Collectivité].</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">Sept. 2024 — Juin 2027</div>
+          <div class="timeline-title">BUT Hygiène Sécurité Environnement</div>
+          <div class="timeline-text">Formation universitaire de niveau 6 dans le domaine de l'Hygiène Sécurité Environnement</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">Juin 2024 — Août 2024</div>
+          <div class="timeline-title">Préparateur de commande - CHRONODRIVE</div>
+          <div class="timeline-text">Préparation de commande en rayon frais - Livraison de commande aux clients aux quais</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">Juil. 2023 — Aujourd'hui</div>
+          <div class="timeline-title">Sapeur Pompier Volontaire - Département du Nord</div>
+          <div class="timeline-text">Description de vos missions : [Ex. Contribution à la mise en place d'un SMQ ISO 9001, suivi des indicateurs environnementaux, rédaction de procédures...]. Secteur : [à compléter].</div>
+        </div>
+      </div>
+
+      <div class="section-title">Expériences complémentaires</div>
+      <table class="exp-table">
+        <thead>
+          <tr>
+            <th>Période</th>
+            <th>Poste / Rôle</th>
+            <th>Structure</th>
+            <th>Apport QSE</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2024 - En cours</td>
+            <td>Gendarme Réserviste Opérationnel</td>
+            <td>Département du Nord (59)</td>
+            <td>Protection des personnes</td>
+          </tr>
+          <tr>
+            <td>2019 - 2023</td>
+            <td>Jeune Sapeur Pompier</td>
+            <td>Section de Templeuve-en-Pévèle</td>
+            <td>Apprentissage du métier de sapeur pompier</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="section-title">Compétences clés</div>
+      <div class="skills-row">
+        <span class="skill-pill core">Évaluation des risques professionnels</span>
+        <span class="skill-pill core">Systèmes de management QSE</span>
+        <span class="skill-pill core">Audit interne &amp; terrain</span>
+        <span class="skill-pill">Animation sécurité</span>
+        <span class="skill-pill">Veille réglementaire</span>
+        <span class="skill-pill">Pack Office / Excel</span>
+        <span class="skill-pill">Rédaction de procédures</span>
+        <span class="skill-pill">Gestion des déchets</span>
+        <span class="skill-pill">Sensibilisation du personnel</span>
+        <span class="skill-pill">Travail en équipe projet</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       PAGE 7 — ME CONTACTER
+       ══════════════════════════════════════════ -->
+  <section id="contact" class="page">
+
+    <div class="page-hero">
+      <div class="page-icon-block">
+        <div class="page-icon icon-pro">✉️</div>
+        <span class="page-chapter">Contact</span>
+      </div>
+      <div>
+        <div class="page-chapter">Me contacter</div>
+        <h2 class="page-title">Restons<span> en contact</span></h2>
+        <p class="page-desc">
+          Vous souhaitez échanger sur mon parcours, une opportunité professionnelle ou un projet QSE ?
+          N'hésitez pas à me contacter via LinkedIn.
+        </p>
+      </div>
+    </div>
+
+    <div class="content-area">
+
+      <div class="section-title">Réseaux professionnels</div>
+      <div class="contact-grid">
+
+        <a href="https://www.linkedin.com/in/hugo-bruneval?utm_source=share_via&utm_content=profile&utm_medium=member_ios"
+           target="_blank" rel="noopener noreferrer" class="contact-card contact-card--linkedin">
+          <div class="contact-card-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="30" height="30">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+          </div>
+          <div class="contact-card-content">
+            <div class="contact-card-platform">LinkedIn</div>
+            <div class="contact-card-name">Hugo BRUNEVAL</div>
+            <div class="contact-card-desc">Alternant BUT HSE · Sapeur-Pompier Volontaire · Gendarme Réserviste</div>
+            <div class="contact-card-cta">Voir le profil <span>→</span></div>
+          </div>
+        </a>
+
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<script>
+  function showPage(id, btn) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-tabs button').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    if (btn) btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
